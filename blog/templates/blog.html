@@ -1,0 +1,130 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block main %}
+    {% static 'assets/img/post-bg.jpg' as post_bg %}
+    {% include "include/banner.html" with banner_title="Blog" banner_despriction="Bura Blog sehifesidir" banner_image=post_bg %}
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+
+            <!-- Sidebar: Authors & Tags -->
+            <div class="col-lg-4 mb-5 mb-lg-0">
+
+                <!-- Authors -->
+                <div class="card shadow rounded-4 mb-4">
+                    <div class="card-body">
+                        <h4 class="card-title text-primary">👤 Authors</h4>
+                        <ul class="list-group list-group-flush">
+                            {% for author in authors %}
+                                <li class="list-group-item">
+                                    <a href="?author={{ author.user.username }}" class="text-decoration-none">
+                                        {{ author.user.get_full_name }}
+                                    </a>
+                                </li>
+                            {% empty %}
+                                <li class="list-group-item text-muted">No authors found.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Tags -->
+                <div class="card shadow rounded-4">
+                    <div class="card-body">
+                        <h4 class="card-title text-success">🏷️ Tags</h4>
+                        <div class="d-flex flex-wrap gap-2 mt-3">
+                            {% for tag in tags %}
+                                <a href="?tag={{ tag.title }}" class="badge bg-secondary text-light text-decoration-none p-2">
+                                    {{ tag.title }}
+                                </a>
+                            {% empty %}
+                                <span class="text-muted">No tags available.</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content: Articles -->
+            <div class="col-lg-8">
+                {% for article in articles %}
+                    <div class="card mb-5 shadow rounded-4 border-0">
+                        <div class="card-body">
+                            <a href="{% url 'blog:blog_detail' article.id %}" class="text-decoration-none text-dark d-block">
+                                <h3 class="card-title">{{ article.title }}</h3>
+
+                                {% if article.subtitle %}
+                                    <h6 class="card-subtitle mb-2 text-muted">{{ article.subtitle }}</h6>
+                                {% endif %}
+
+                                {% if article.description %}
+                                    <p class="mt-3 text-dark"><strong>Description:</strong> {{ article.description }}</p>
+                                {% endif %}
+
+                                {% if article.content %}
+                                    <p class="text-muted">{{ article.content|truncatechars:250 }} <span class="text-primary">[oxu →]</span></p>
+                                {% endif %}
+                            </a>
+
+                            <p class="text-muted small mt-3">
+                                📅 {{ article.created|date:"F d, Y" }} — ✍️ {{ article.author.user.get_full_name }}
+                            </p>
+
+                            {% if article.tags.all %}
+                                <div class="mt-3">
+                                    {% for tag in article.tags.all %}
+                                        <span class="badge bg-info text-dark">{{ tag.title }}</span>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+
+                      
+                            {% if request.user.is_authenticated and article.author == request.user.author %}
+                                <div class="mt-3">
+                                    <a href="{% url 'blog:edit_article' article.id %}" class="badge bg-success">Edit</a>
+                                    <a href="{% url 'blog:delete_article' article.pk %}" class="badge bg-danger">Delete</a>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="alert alert-warning text-center">Məqalə tapılmadı.</div>
+                {% endfor %}
+
+             
+                <nav aria-label="...">
+                    <ul class="pagination">
+                        {% if page.has_previous %}
+                            <li class="page-item">
+                                <a href="?page={{ page.previous_page_number }}" class="page-link">Previous</a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled"><span class="page-link">Previous</span></li>
+                        {% endif %}
+
+                        {% for page_number in page.paginator.page_range %}
+                            {% if page_number >= page.number|add:'-1' and page_number <= page.number|add:'1' %}
+                                <li class="page-item {% if page_number == page.number %}active{% endif %}">
+                                    <a class="page-link" href="?page={{ page_number }}">{{ page_number }}</a>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if page.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page.next_page_number }}">Next</a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled"><span class="page-link">Next</span></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+
+      
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'blog:article_form' %}" class="btn btn-primary mt-3">+ Yeni Məqalə</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock main %}

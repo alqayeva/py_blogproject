@@ -1,0 +1,47 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block main %}
+    {% static 'assets/img/home-bg.jpg' as home_bg %}
+    {% include "include/banner.html" with banner_title="Home" banner_despriction="Bura Home sehifesidir" banner_image=home_bg %}
+
+ <main class="mb-5 py-5 bg-gradient" style="background: linear-gradient(to right, #f8f9fa, #e9ecef);">
+    <div class="container px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-7 p-4 shadow rounded-4 bg-white">
+
+                <h2 class="mb-4 text-center fw-bold text-primary">💡 Fikir və Düşüncələr</h2>
+
+                <p class="fs-5 lh-lg" style="text-indent: 30px;">
+                    <span class="fw-bold display-6 text-primary" style="float: left; line-height: 1; padding-right: 10px;">L</span>
+                    orem ipsum dolor sit amet, consectetur adipisicing elit. Saepe nostrum ullam eveniet pariatur voluptates odit, fuga atque ea nobis sit soluta odio, adipisci quas excepturi maxime quae totam ducimus consectetur?
+                </p>
+
+                <p class="fs-5 lh-lg">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. 
+                    <span class="bg-warning px-2 rounded">Eius praesentium recusandae</span> 
+                    illo eaque architecto error, repellendus iusto reprehenderit, doloribus, minus sunt. Numquam at quae voluptatum in officia voluptas voluptatibus, minus!
+                </p>
+
+                <blockquote class="blockquote my-4 ps-3 border-start border-4 border-info">
+                    <p class="mb-1 fst-italic text-secondary">
+                        “Reading gives us someplace to go when we have to stay where we are.”
+                    </p>
+                    <footer class="blockquote-footer">Mason Cooley</footer>
+                </blockquote>
+
+                <p class="fs-5 lh-lg">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. 
+                    Aut consequuntur magnam, excepturi aliquid ex itaque esse est vero natus quae optio aperiam soluta voluptatibus corporis atque iste neque sit tempora!
+                </p>
+
+                <div class="text-center mt-4">
+                    <a href="#!" class="btn btn-outline-primary rounded-pill px-4 py-2 shadow-sm">Ətraflı oxu</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</main>
+
+        <!-- Footer-->
+{% endblock main %}

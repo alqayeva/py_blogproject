@@ -1,0 +1,16 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block main %}
+    {% static 'assets/img/post-bg.jpg' as post_bg %}
+    {% include "include/banner.html" with banner_title="Blog" banner_despriction="Bura Blog sehifesidir" banner_image=post_bg %}
+
+
+<div class="container mt-5">
+    <h2>Yeni Məqalə Əlavə Et</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">Yadda saxla</button>
+    </form>
+</div>
+{% endblock main %}

@@ -1,0 +1,67 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block main %}
+        
+    {% static 'assets/img/about-bg.jpg' as about_bg %}
+    {% include "include/banner.html" with banner_title="About" banner_despriction="Bura About sehifesidir" banner_image=about_bg %}
+  
+<article class="mb-5">
+    <div class="container px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-7">
+                
+                <div class="p-4 shadow rounded-4 bg-light">
+                    <h1 class="mb-4 text-center fw-bold">🌍 The Beauty of Space and Earth</h1>
+
+                    <p class="lead fst-italic text-muted border-start border-3 ps-3 mb-4">
+                        "What was most significant about the lunar voyage was not that man set foot on the Moon, but that they set eye on the Earth."
+                    </p>
+
+                    <p>
+                        Never in all their history have humans truly conceived of Earth as one single, unified globe. But seeing the planet from space transforms our sense of identity. It’s a round earth in which there is no center — because every point is center.
+                    </p>
+
+                    <p>
+                        Science, while powerful, is a double-edged sword. It provides both solutions and threats. Yet, turning back is not an option. Progress demands responsibility.
+                    </p>
+
+                    <div class="text-center my-4">
+                        <img src="{% static 'assets/img/Earth.jpg' %}" alt="Earth from Space" class="img-fluid rounded shadow">
+                        <div class="caption text-muted mt-2">🌌 Earth from the eyes of the stars</div>
+                    </div>
+
+                    <h2 class="section-heading mt-5 mb-3 border-bottom pb-2">🚀 Reaching the Final Frontier</h2>
+
+                    <p>
+                        There can be no thought of finishing for "aiming for the stars." This is not a goal for a single person or generation, but a mission passed on endlessly.
+                    </p>
+
+                    <blockquote class="blockquote border-start border-4 ps-3 bg-white rounded shadow-sm my-4">
+                        <p class="mb-1 fw-semibold">"The dreams of yesterday are the hopes of today and the reality of tomorrow."</p>
+                        <footer class="blockquote-footer">A vision from the Space Age</footer>
+                    </blockquote>
+
+                    <p>
+                        As we drifted farther from home, Earth shrank to the size of a delicate marble — the most beautiful thing one could imagine. It felt like touching it might break it apart.
+                    </p>
+
+                    <div class="text-center my-4">
+                        <img src="{% static 'assets/img/galaxy.jpg' %}" alt="Galaxy View" class="img-fluid rounded-3 shadow-sm">
+                        <div class="caption text-muted mt-2">✨ A glimpse into the unknown</div>
+                    </div>
+
+                    <p>
+                        Space is the final frontier — not just physically, but spiritually. To explore it is to understand ourselves more deeply.
+                    </p>
+
+                    <p class="mt-5 small text-muted">
+                        Text by <a href="http://spaceipsum.com/" target="_blank">Space Ipsum</a> · Images by <a href="https://www.flickr.com/photos/nasacommons/" target="_blank">NASA Commons</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</article>
+
+        <!-- Footer-->
+{% endblock main %}

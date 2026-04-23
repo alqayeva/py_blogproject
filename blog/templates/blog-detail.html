@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block main %}
+    {% static 'assets/img/home-bg.jpg' as home_bg %}
+    {% include "include/banner.html" with  banner_despriction="Məqalə detalları" banner_image=home_bg %}
+
+    <section class="py-5">
+        <div class="container px-4 px-lg-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+
+                    <div class="card shadow rounded-4 border-0">
+                        <div class="card-body">
+                            <h2 class="card-title mb-3">{{ article.title }}</h2>
+
+                            {% if article.subtitle %}
+                                <h5 class="text-muted mb-4">{{ article.subtitle }}</h5>
+                            {% endif %}
+
+                            {% if article.description %}
+                                <p><strong>Description:</strong> {{ article.description }}</p>
+                            {% endif %}
+
+                            {% if article.content %}
+                                <p class="mt-3">{{ article.content|linebreaks }}</p>
+                            {% endif %}
+
+                            <hr class="my-4">
+
+                            <p class="text-muted">
+                                📅 {{ article.created|date:"F d, Y" }}<br>
+                                ✍️ Author: 
+                                <a href="?author={{ article.author.user.username }}" class="text-decoration-underline">
+                                    {{ article.author.user.get_full_name }}
+                                </a>
+                            </p>
+
+                            {% if article.tags.all %}
+                                <div class="mt-3">
+                                    <strong>Tags:</strong>
+                                    {% for tag in article.tags.all %}
+                                        <span class="badge bg-info text-dark">{{ tag.title }}</span>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <a href="{% url 'blog:blog' %}" class="btn btn-outline-secondary rounded-pill">← Geri qayıt</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
